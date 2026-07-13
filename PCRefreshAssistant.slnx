@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PCRefresh.AgentDesktop/PCRefresh.AgentDesktop.csproj" />
+    <Project Path="src/PCRefresh.Client/PCRefresh.Client.csproj" />
+    <Project Path="src/PCRefresh.Shared/PCRefresh.Shared.csproj" />
+  </Folder>
+</Solution>

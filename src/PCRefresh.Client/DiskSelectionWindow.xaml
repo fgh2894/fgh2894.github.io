@@ -1,0 +1,106 @@
+<Window x:Class="PCRefresh.Client.DiskSelectionWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="磁盘数据选择"
+        Height="600"
+        Width="920"
+        WindowStartupLocation="CenterOwner"
+        MinHeight="480"
+        MinWidth="780">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,12">
+            <TextBlock x:Name="TitleText"
+                       FontSize="18"
+                       FontWeight="SemiBold" />
+            <TextBlock Text="可逐级展开目录并取消不需要迁移的文件夹或文件。系统目录、隐藏系统目录、页面文件、休眠文件等会自动排除。"
+                       Margin="0,6,0,0"
+                       Foreground="#64748B"
+                       TextWrapping="Wrap" />
+        </StackPanel>
+
+        <Grid Grid.Row="1" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="迁移目标路径"
+                       VerticalAlignment="Center"
+                       Margin="0,0,8,0" />
+            <TextBox x:Name="TargetPathBox"
+                     Grid.Column="1"
+                     Height="32"
+                     Padding="8,4" />
+            <Button Grid.Column="2"
+                    Content="浏览"
+                    Width="80"
+                    Height="32"
+                    Margin="8,0,0,0"
+                    Click="BrowseButton_Click" />
+        </Grid>
+
+        <Border Grid.Row="2"
+                BorderBrush="#D7DEE8"
+                BorderThickness="1">
+            <TreeView x:Name="NodesTree"
+                      VirtualizingStackPanel.IsVirtualizing="True"
+                      VirtualizingStackPanel.VirtualizationMode="Recycling">
+                <TreeView.ItemTemplate>
+                    <HierarchicalDataTemplate ItemsSource="{Binding Children}">
+                        <StackPanel Orientation="Horizontal" Margin="2">
+                            <CheckBox IsThreeState="True"
+                                      IsChecked="{Binding IsChecked, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                      IsEnabled="{Binding CanSelect}"
+                                      VerticalAlignment="Center"
+                                      Margin="0,0,6,0"
+                                      Click="NodeCheckBox_Click"
+                                      MouseDoubleClick="NodeCheckBox_MouseDoubleClick" />
+                            <TextBlock Text="{Binding Name}" MinWidth="220" />
+                            <TextBlock Text="{Binding TypeText}" Foreground="#64748B" Margin="12,0,0,0" Width="60" />
+                            <TextBlock Text="{Binding SizeText}" Foreground="#64748B" Margin="12,0,0,0" Width="90" />
+                            <TextBlock Text="{Binding Message}" Foreground="#7C2D12" Margin="12,0,0,0" />
+                        </StackPanel>
+                    </HierarchicalDataTemplate>
+                </TreeView.ItemTemplate>
+                <TreeView.ItemContainerStyle>
+                    <Style TargetType="TreeViewItem">
+                        <EventSetter Event="Expanded" Handler="TreeViewItem_Expanded" />
+                    </Style>
+                </TreeView.ItemContainerStyle>
+            </TreeView>
+        </Border>
+
+        <DockPanel Grid.Row="3" Margin="0,14,0,0">
+            <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                <Button Content="全选"
+                        Width="80"
+                        Height="34"
+                        Margin="0,0,8,0"
+                        Click="SelectAllButton_Click" />
+                <Button Content="全不选"
+                        Width="80"
+                        Height="34"
+                        Click="SelectNoneButton_Click" />
+            </StackPanel>
+
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="返回"
+                        Width="90"
+                        Height="34"
+                        Margin="0,0,8,0"
+                        Click="CancelButton_Click" />
+                <Button Content="确认"
+                        Width="90"
+                        Height="34"
+                        Click="OkButton_Click" />
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,73 @@
+<Window x:Class="PCRefresh.Client.TransferConfirmationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="确认迁移内容"
+        Height="560"
+        Width="860"
+        WindowStartupLocation="CenterOwner"
+        MinHeight="460"
+        MinWidth="760">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,12">
+            <TextBlock Text="请确认即将迁移的内容"
+                       FontSize="18"
+                       FontWeight="SemiBold" />
+            <TextBlock x:Name="SummaryText"
+                       Margin="0,6,0,0"
+                       Foreground="#64748B"
+                       TextWrapping="Wrap" />
+        </StackPanel>
+
+        <TabControl Grid.Row="1">
+            <TabItem Header="用户数据">
+                <DataGrid x:Name="UserItemsGrid"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          CanUserAddRows="False">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="迁移项" Binding="{Binding Name}" Width="2*" />
+                        <DataGridTextColumn Header="预计大小" Binding="{Binding EstimatedSizeText}" Width="120" />
+                        <DataGridTextColumn Header="目标" Binding="{Binding TargetSummary}" Width="2*" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+            <TabItem Header="磁盘数据">
+                <DataGrid x:Name="DiskItemsGrid"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          CanUserAddRows="False">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="磁盘" Binding="{Binding DisplayName}" Width="140" />
+                        <DataGridTextColumn Header="可迁移大小" Binding="{Binding MigratableSizeText}" Width="130" />
+                        <DataGridTextColumn Header="目标路径" Binding="{Binding TargetPath}" Width="2*" />
+                        <DataGridTextColumn Header="说明" Binding="{Binding Message}" Width="2*" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+        </TabControl>
+
+        <DockPanel Grid.Row="2" Margin="0,14,0,0">
+            <TextBlock Text="确认后将开始复制文件。"
+                       DockPanel.Dock="Left"
+                       VerticalAlignment="Center"
+                       Foreground="#475569" />
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="取消"
+                        Width="90"
+                        Height="34"
+                        Margin="0,0,8,0"
+                        Click="CancelButton_Click" />
+                <Button Content="确认迁移"
+                        Width="100"
+                        Height="34"
+                        Click="OkButton_Click" />
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</Window>
